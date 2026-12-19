@@ -10,7 +10,9 @@ import {
   ChevronDown, 
   CheckCircle2,
   Radio,
-  Image as ImageIcon
+  Monitor,
+  Lock,
+  Loader2
 } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import ProjectAppPreview from "./ProjectAppPreview";
@@ -31,15 +33,22 @@ export default function ProjectsShowcase() {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<Project | null>(null);
   const [showAllSupporting, setShowAllSupporting] = useState(false);
   
-  // Track which projects have Live Interactive App mode active in their browser frame
+  // Track which projects have Live Interactive App mode active and whether the iframe is still loading
   const [liveActiveMap, setLiveActiveMap] = useState<Record<string, boolean>>({});
+  const [liveLoadingMap, setLiveLoadingMap] = useState<Record<string, boolean>>({});
 
-  const toggleLiveActive = (id: string, e: React.MouseEvent) => {
+  const setProjectViewMode = (id: string, live: boolean, e: React.MouseEvent) => {
     e.stopPropagation();
     setLiveActiveMap((prev) => ({
       ...prev,
-      [id]: !prev[id],
+      [id]: live,
     }));
+    if (live) {
+      setLiveLoadingMap((prev) => ({
+        ...prev,
+        [id]: true,
+      }));
+    }
   };
 
   // Filter logic
@@ -141,6 +150,7 @@ export default function ProjectsShowcase() {
             {featuredProjects.map((project, idx) => {
               const isEven = idx % 2 === 0;
               const isLiveActive = !!liveActiveMap[project.id];
+              const isLiveLoading = !!liveLoadingMap[project.id];
 
               return (
                 <div
@@ -148,90 +158,217 @@ export default function ProjectsShowcase() {
                   className="glass-panel rounded-3xl border border-white/[0.08] hover:border-[#00f59b]/35 transition-all duration-300 overflow-hidden group shadow-xl"
                 >
                   <div className={`grid grid-cols-1 lg:grid-cols-12 items-stretch ${isEven ? "" : "lg:flex-row-reverse"}`}>
-                    {/* Visual Media Mockup Side with Live Interactive Feature */}
+                    {/* Visual Media Studio Stage with Exact 16:9 Browser Frame & Live Mode */}
                     <div
-                      className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] h-[320px] sm:h-[400px] lg:h-auto bg-[#07080b] overflow-hidden ${
-                        isEven ? "lg:order-1" : "lg:order-2"
+                      className={`lg:col-span-7 relative flex flex-col justify-center bg-[#090c14] p-3.5 sm:p-5 lg:p-6 gap-3 border-b lg:border-b-0 ${
+                        isEven ? "lg:order-1 lg:border-r border-white/[0.08]" : "lg:order-2 lg:border-l border-white/[0.08]"
                       }`}
                     >
-                      {/* Browser Mockup Chrome Header */}
-                      <div className="absolute top-0 left-0 right-0 z-30 px-3.5 sm:px-4 py-2.5 bg-[#0d0f17]/95 backdrop-blur-md border-b border-white/[0.08] flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-                            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                      {/* Subtle background dot grid for studio presentation */}
+                      <div
+                        className="absolute inset-0 bg-radial-grid opacity-45 pointer-events-none"
+                        aria-hidden="true"
+                      />
+
+                      {/* Framed macOS Browser Window */}
+                      <div className="relative z-10 w-full rounded-2xl overflow-hidden border border-white/[0.12] bg-[#07080b] shadow-2xl shadow-black/60">
+                        {/* Authentic Browser Mockup Chrome Header */}
+                        <div className="px-3 sm:px-3.5 py-2 bg-[#0d1018] border-b border-white/[0.08] flex items-center justify-between gap-2.5">
+                          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]/90"></span>
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]/90"></span>
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]/90"></span>
+                            </div>
+
+                            {project.live ? (
+                              <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Open ${project.title} in a new tab`}
+                                className="group/url flex items-center gap-1.5 min-w-0 max-w-full px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] hover:border-[#00f59b]/35 transition-colors"
+                              >
+                                <Lock className="w-2.5 h-2.5 text-[#00f59b]/80 shrink-0" />
+                                <span className="text-[10px] sm:text-[11px] font-mono text-gray-300 group-hover/url:text-white truncate">
+                                  {getSafeHostname(project.live)}
+                                </span>
+                                <ExternalLink className="w-2.5 h-2.5 text-gray-500 group-hover/url:text-[#00f59b] shrink-0 transition-colors" />
+                              </a>
+                            ) : (
+                              <div className="flex items-center gap-1.5 min-w-0 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07]">
+                                <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 truncate">
+                                  {project.id}.app
+                                </span>
+                              </div>
+                            )}
                           </div>
-                          <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 pl-1.5 truncate">
-                            {getSafeHostname(project.live)}
-                          </span>
+
+                          {/* Segmented View Switcher: Preview vs Live App */}
+                          {project.live && (
+                            <div
+                              className="inline-flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.08] shrink-0"
+                              role="tablist"
+                              aria-label={`${project.title} view mode`}
+                            >
+                              <button
+                                type="button"
+                                role="tab"
+                                aria-selected={!isLiveActive}
+                                onClick={(e) => setProjectViewMode(project.id, false, e)}
+                                className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold transition-all cursor-pointer ${
+                                  !isLiveActive
+                                    ? "bg-white/[0.12] text-white shadow-sm"
+                                    : "text-gray-400 hover:text-gray-200"
+                                }`}
+                                title="Show static high-resolution preview"
+                              >
+                                <Monitor className="w-3 h-3" />
+                                <span>Preview</span>
+                              </button>
+                              <button
+                                type="button"
+                                role="tab"
+                                aria-selected={isLiveActive}
+                                onClick={(e) => setProjectViewMode(project.id, true, e)}
+                                className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold transition-all cursor-pointer ${
+                                  isLiveActive
+                                    ? "bg-[#00f59b] text-[#07080b] font-bold shadow-sm shadow-[#00f59b]/30"
+                                    : "text-gray-400 hover:text-[#00f59b]"
+                                }`}
+                                title="Load interactive live website inside this browser frame"
+                              >
+                                <Radio className={`w-3 h-3 ${isLiveActive ? "" : "text-[#00f59b]"}`} />
+                                <span>Live</span>
+                              </button>
+                            </div>
+                          )}
                         </div>
 
-                        {/* Interactive Toggle Button: Live Preview vs Snapshot */}
-                        <div className="flex items-center gap-2 shrink-0">
+                        {/* Exact 16:9 Viewport: Zero cropping, zero UI overlap */}
+                        <div className="relative aspect-video w-full overflow-hidden bg-[#07080b]">
+                          {isLiveActive && project.live ? (
+                            <>
+                              {isLiveLoading && (
+                                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#07080b] px-4 text-center">
+                                  <Loader2 className="w-6 h-6 text-[#00f59b] animate-spin" />
+                                  <div className="space-y-1">
+                                    <p className="text-xs font-semibold text-white">
+                                      Loading {project.title}...
+                                    </p>
+                                    <p className="text-[11px] font-mono text-gray-400">
+                                      {getSafeHostname(project.live)}
+                                    </p>
+                                  </div>
+                                  <a
+                                    href={project.live}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-medium text-gray-200 hover:text-[#00f59b] transition-colors"
+                                  >
+                                    <span>Open in new tab instead</span>
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                </div>
+                              )}
+                              <iframe
+                                src={project.live}
+                                title={`${project.title} live preview`}
+                                className="w-full h-full border-0 bg-white"
+                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                                onLoad={() =>
+                                  setLiveLoadingMap((prev) => ({
+                                    ...prev,
+                                    [project.id]: false,
+                                  }))
+                                }
+                              />
+                            </>
+                          ) : (
+                            <div
+                              className="relative w-full h-full cursor-pointer overflow-hidden group/preview"
+                              onClick={() => setSelectedCaseStudy(project)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setSelectedCaseStudy(project);
+                                }
+                              }}
+                              aria-label={`Inspect ${project.title} case study`}
+                            >
+                              <ProjectAppPreview
+                                projectId={project.id}
+                                className="w-full h-full group-hover/preview:scale-[1.025] transition-transform duration-500 ease-out"
+                              />
+
+                              {/* Subtle hover-only hint so resting website screenshot stays 100% clean */}
+                              <div
+                                className="hidden sm:flex absolute inset-0 items-center justify-center bg-black/0 group-hover/preview:bg-black/35 transition-colors duration-200 pointer-events-none"
+                                aria-hidden="true"
+                              >
+                                <span className="opacity-0 group-hover/preview:opacity-100 translate-y-1 group-hover/preview:translate-y-0 transition-all duration-200 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#07080b]/90 border border-[#00f59b]/50 text-white font-semibold text-xs backdrop-blur-md shadow-xl">
+                                  <Eye className="w-3.5 h-3.5 text-[#00f59b]" />
+                                  <span>Inspect Case Study</span>
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Clean Action Strip Directly Below Frame (Never Covers Website Content) */}
+                      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-gray-400">
+                          <span className={`w-1.5 h-1.5 rounded-full ${isLiveActive ? "bg-[#00f59b] animate-pulse" : "bg-[#00f59b]/70"}`} />
+                          <span>{isLiveActive ? "Interactive Live Session" : "Captured Desktop Preview"}</span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedCaseStudy(project)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] hover:border-[#00f59b]/35 text-[11px] font-medium text-gray-200 hover:text-white transition-colors cursor-pointer"
+                          >
+                            <Eye className="w-3 h-3 text-[#00f59b]" />
+                            <span>Case Study</span>
+                          </button>
+
                           {project.live && (
                             <button
                               type="button"
-                              onClick={(e) => toggleLiveActive(project.id, e)}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                                isLiveActive
-                                  ? "bg-[#00f59b] text-[#07080b] shadow-sm shadow-[#00f59b]/30"
-                                  : "bg-white/[0.06] hover:bg-white/[0.12] text-gray-300 hover:text-[#00f59b] border border-white/10 hover:border-[#00f59b]/30"
-                              }`}
-                              title={isLiveActive ? "Switch to snapshot preview" : "Load live deployed web app inside frame"}
+                              onClick={(e) => setProjectViewMode(project.id, !isLiveActive, e)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] hover:border-[#00f59b]/35 text-[11px] font-medium text-gray-200 hover:text-[#00f59b] transition-colors cursor-pointer"
                             >
                               {isLiveActive ? (
                                 <>
-                                  <ImageIcon className="w-3 h-3" />
-                                  <span className="hidden sm:inline">Snapshot View</span>
-                                  <span className="sm:hidden">Snapshot</span>
+                                  <Monitor className="w-3 h-3" />
+                                  <span>Back to Preview</span>
                                 </>
                               ) : (
                                 <>
-                                  <Radio className="w-3 h-3 text-[#00f59b] animate-pulse" />
-                                  <span className="hidden sm:inline">Live Interactive App</span>
-                                  <span className="sm:hidden">Live App</span>
+                                  <Radio className="w-3 h-3 text-[#00f59b]" />
+                                  <span>Try Live</span>
                                 </>
                               )}
                             </button>
                           )}
 
-                          <span className="hidden sm:inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider text-[#00f59b] bg-[#00f59b]/10 border border-[#00f59b]/20">
-                            {project.badge}
-                          </span>
+                          {project.live && (
+                            <a
+                              href={project.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#00f59b]/12 hover:bg-[#00f59b]/22 border border-[#00f59b]/30 text-[11px] font-semibold text-[#00f59b] transition-colors"
+                            >
+                              <span>Open Site</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
                         </div>
                       </div>
-
-                      {/* Content Area: Live Interactive iframe OR Clean Snapshot Media */}
-                      {isLiveActive && project.live ? (
-                        <div className="absolute inset-0 pt-10 bg-[#07080b]">
-                          <iframe
-                            src={project.live}
-                            title={`${project.title} live preview`}
-                            className="w-full h-full border-0 bg-[#07080b]"
-                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                            loading="lazy"
-                          />
-                        </div>
-                      ) : (
-                        <div 
-                          className="absolute inset-0 pt-10 cursor-pointer overflow-hidden group/preview"
-                          onClick={() => setSelectedCaseStudy(project)}
-                        >
-                          <ProjectAppPreview
-                            projectId={project.id}
-                            className="w-full h-full group-hover/preview:scale-[1.01] transition-transform duration-300"
-                          />
-
-                          {/* Desktop hover indicator to view full case study (hidden on mobile to prevent overlay clutter) */}
-                          <div className="hidden sm:block absolute bottom-3 right-3 z-20 opacity-0 group-hover/preview:opacity-100 transition-all duration-200 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#07080b]/90 border border-[#00f59b]/40 text-[#00f59b] font-bold text-xs backdrop-blur-md shadow-lg shadow-black/80">
-                              <Eye className="w-3.5 h-3.5" />
-                              <span>Inspect Case Study</span>
-                            </span>
-                          </div>
-                        </div>
-                      )}
                     </div>
 
                     {/* Content Editorial Side */}
@@ -365,17 +502,33 @@ export default function ProjectsShowcase() {
                   onClick={() => setSelectedCaseStudy(project)}
                 >
                   <div>
-                    {/* Media Thumbnail with authentic ProjectAppPreview */}
-                    <div className="relative h-44 overflow-hidden bg-[#07090e]">
-                      <ProjectAppPreview
-                        projectId={project.id}
-                        isCompact
-                        className="w-full h-full group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                      <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                        <span className="whitespace-nowrap px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider text-[#00f59b] bg-black/80 border border-white/10 backdrop-blur-md">
-                          {project.type}
+                    {/* Mini Browser Thumbnail with Real Project Screenshot */}
+                    <div className="bg-[#07090e] border-b border-white/[0.08]">
+                      <div className="px-3 py-1.5 bg-[#0d0f17] border-b border-white/[0.06] flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+                          <span className="w-2 h-2 rounded-full bg-[#ff5f57]/80"></span>
+                          <span className="w-2 h-2 rounded-full bg-[#febc2e]/80"></span>
+                          <span className="w-2 h-2 rounded-full bg-[#28c840]/80"></span>
+                        </div>
+                        <span className="text-[10px] font-mono text-gray-400 truncate">
+                          {getSafeHostname(project.live)}
                         </span>
+                      </div>
+                      <div className="relative aspect-video overflow-hidden">
+                        <ProjectAppPreview
+                          projectId={project.id}
+                          isCompact
+                          className="w-full h-full group-hover:scale-[1.04] transition-transform duration-500 ease-out"
+                        />
+                        <div
+                          className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-end p-2.5 pointer-events-none"
+                          aria-hidden="true"
+                        >
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00f59b] text-[#07080b] text-[10px] font-bold shadow-md">
+                            <Eye className="w-3 h-3" />
+                            <span>Inspect</span>
+                          </span>
+                        </div>
                       </div>
                     </div>
 
