@@ -19,6 +19,10 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "600", "700"],
 });
 
+const ogImageUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/og-image.png`
+  : "https://mohamedsalihportfolio.vercel.app/og-image.png";
+
 export const metadata: Metadata = {
   title: `${PERSONAL_INFO.name} — Full-Stack Software Developer Portfolio`,
   description:
@@ -50,9 +54,10 @@ export const metadata: Metadata = {
     siteName: `${PERSONAL_INFO.name} Portfolio`,
     images: [
       {
-        url: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?w=1200&h=630&q=85",
+        url: ogImageUrl,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: `${PERSONAL_INFO.name} — Full-Stack Software Developer`,
       },
     ],
@@ -62,7 +67,7 @@ export const metadata: Metadata = {
     title: `${PERSONAL_INFO.name} — Full-Stack Software Developer`,
     description:
       "Full-stack software developer portfolio featuring React, Next.js, Node.js, and database engineering.",
-    images: ["https://images.unsplash.com/photo-1642543492481-44e81e3914a7?w=1200&h=630&q=85"],
+    images: [ogImageUrl],
   },
   robots: {
     index: true,
