@@ -146,7 +146,7 @@ export default function ProjectsShowcase() {
 
         {/* Featured Editorial Projects (Large Format) */}
         {featuredProjects.length > 0 && (
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-6 sm:space-y-16">
             {featuredProjects.map((project, idx) => {
               const isEven = idx % 2 === 0;
               const isLiveActive = !!liveActiveMap[project.id];
@@ -155,12 +155,12 @@ export default function ProjectsShowcase() {
               return (
                 <div
                   key={project.id}
-                  className="glass-panel rounded-3xl border border-white/[0.08] hover:border-[#00f59b]/35 transition-all duration-300 overflow-hidden group shadow-xl"
+                  className="glass-panel rounded-2xl sm:rounded-3xl border border-white/[0.08] hover:border-[#00f59b]/35 transition-all duration-300 overflow-hidden group shadow-xl"
                 >
                   <div className={`grid grid-cols-1 lg:grid-cols-12 items-stretch ${isEven ? "" : "lg:flex-row-reverse"}`}>
                     {/* Visual Media Studio Stage with Exact 16:9 Browser Frame & Live Mode */}
                     <div
-                      className={`lg:col-span-7 relative flex flex-col justify-center bg-[#090c14] p-3.5 sm:p-5 lg:p-6 gap-3 border-b lg:border-b-0 ${
+                      className={`lg:col-span-7 relative flex flex-col justify-center bg-[#090c14] p-2.5 sm:p-5 lg:p-6 gap-0 sm:gap-3 border-b lg:border-b-0 ${
                         isEven ? "lg:order-1 lg:border-r border-white/[0.08]" : "lg:order-2 lg:border-l border-white/[0.08]"
                       }`}
                     >
@@ -171,9 +171,9 @@ export default function ProjectsShowcase() {
                       />
 
                       {/* Framed macOS Browser Window */}
-                      <div className="relative z-10 w-full rounded-2xl overflow-hidden border border-white/[0.12] bg-[#07080b] shadow-2xl shadow-black/60">
+                      <div className="relative z-10 w-full rounded-xl sm:rounded-2xl overflow-hidden border border-white/[0.12] bg-[#07080b] shadow-2xl shadow-black/60">
                         {/* Authentic Browser Mockup Chrome Header */}
-                        <div className="px-3 sm:px-3.5 py-2 bg-[#0d1018] border-b border-white/[0.08] flex items-center justify-between gap-2.5">
+                        <div className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-[#0d1018] border-b border-white/[0.08] flex items-center justify-between gap-2.5">
                           <div className="flex items-center gap-2.5 min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                               <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]/90"></span>
@@ -188,7 +188,7 @@ export default function ProjectsShowcase() {
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
                                 title={`Open ${project.title} in a new tab`}
-                                className="group/url flex items-center gap-1.5 min-w-0 max-w-full px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] hover:border-[#00f59b]/35 transition-colors"
+                                className="hidden sm:flex group/url items-center gap-1.5 min-w-0 max-w-full px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] hover:border-[#00f59b]/35 transition-colors"
                               >
                                 <Lock className="w-2.5 h-2.5 text-[#00f59b]/80 shrink-0" />
                                 <span className="text-[10px] sm:text-[11px] font-mono text-gray-300 group-hover/url:text-white truncate">
@@ -197,7 +197,7 @@ export default function ProjectsShowcase() {
                                 <ExternalLink className="w-2.5 h-2.5 text-gray-500 group-hover/url:text-[#00f59b] shrink-0 transition-colors" />
                               </a>
                             ) : (
-                              <div className="flex items-center gap-1.5 min-w-0 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07]">
+                              <div className="hidden sm:flex items-center gap-1.5 min-w-0 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.07]">
                                 <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 truncate">
                                   {project.id}.app
                                 </span>
@@ -319,8 +319,8 @@ export default function ProjectsShowcase() {
                         </div>
                       </div>
 
-                      {/* Clean Action Strip Directly Below Frame (Never Covers Website Content) */}
-                      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 px-1">
+                      {/* Clean Action Strip Directly Below Frame (Desktop/Tablet; hidden on mobile to avoid duplicate buttons & tall cards) */}
+                      <div className="hidden sm:flex relative z-10 flex-wrap items-center justify-between gap-2 px-1">
                         <div className="flex items-center gap-2 text-[11px] font-mono text-gray-400">
                           <span className={`w-1.5 h-1.5 rounded-full ${isLiveActive ? "bg-[#00f59b] animate-pulse" : "bg-[#00f59b]/70"}`} />
                           <span>{isLiveActive ? "Interactive Live Session" : "Captured Desktop Preview"}</span>
@@ -373,18 +373,18 @@ export default function ProjectsShowcase() {
 
                     {/* Content Editorial Side */}
                     <div
-                      className={`lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 ${
+                      className={`lg:col-span-5 p-4 sm:p-8 lg:p-10 flex flex-col justify-between space-y-3 sm:space-y-6 ${
                         isEven ? "lg:order-2" : "lg:order-1"
                       }`}
                     >
-                      <div className="space-y-4">
-                        <div className="flex items-center gap-2 text-xs font-mono text-[#00f59b]">
+                      <div className="space-y-1.5 sm:space-y-4">
+                        <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono text-[#00f59b] whitespace-nowrap">
                           <span className="uppercase tracking-wider">{project.type}</span>
-                          <span>•</span>
-                          <span className="text-gray-400">Production Shipped</span>
+                          <span className="hidden sm:inline">•</span>
+                          <span className="hidden sm:inline text-gray-400">Production Shipped</span>
                         </div>
 
-                        <h3 className="text-2xl sm:text-3xl font-black text-white group-hover:text-[#00f59b] transition-colors leading-tight">
+                        <h3 className="text-xl sm:text-3xl font-black text-white group-hover:text-[#00f59b] transition-colors leading-tight">
                           {project.title}
                         </h3>
 
@@ -392,12 +392,12 @@ export default function ProjectsShowcase() {
                           {project.subtitle}
                         </p>
 
-                        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-2 sm:line-clamp-none">
                           {project.description}
                         </p>
 
-                        {/* Verified Architecture Highlights */}
-                        <div className="space-y-2 pt-2 border-t border-white/[0.08]">
+                        {/* Verified Architecture Highlights (visible on sm+ desktop; full list in Case Study modal on mobile) */}
+                        <div className="hidden sm:block space-y-2 pt-2 border-t border-white/[0.08]">
                           <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
                             Key Architectural Highlights:
                           </span>
@@ -411,21 +411,26 @@ export default function ProjectsShowcase() {
                           </div>
                         </div>
 
-                        {/* Technology Stack Pills */}
-                        <div className="flex flex-wrap gap-1.5 pt-3">
-                          {project.technologies.map((tech) => (
+                        {/* Technology Stack Pills (compact single row on mobile; full stack on sm+ desktop) */}
+                        <div className="flex flex-wrap gap-1.5 pt-1.5 sm:pt-3">
+                          {project.technologies.map((tech, tIdx) => (
                             <span
                               key={tech}
-                              className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-gray-300"
+                              className={`${tIdx >= 3 ? "hidden sm:inline-flex" : "inline-flex"} px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] sm:text-[11px] font-mono text-gray-300`}
                             >
                               {tech}
                             </span>
                           ))}
+                          {project.technologies.length > 3 && (
+                            <span className="inline-flex sm:hidden px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-gray-400">
+                              +{project.technologies.length - 3}
+                            </span>
+                          )}
                         </div>
                       </div>
 
                       {/* Actions Footer */}
-                      <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between gap-4">
+                      <div className="pt-3 sm:pt-6 border-t border-white/[0.08] flex items-center justify-between gap-2 sm:gap-4">
                         <button
                           type="button"
                           onClick={() => setSelectedCaseStudy(project)}

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { WORK_EXPERIENCE } from "@/data/portfolioData";
+import { useLiveExperience } from "@/lib/useLiveExperience";
 import {
   Briefcase,
   Calendar,
@@ -10,6 +11,8 @@ import {
 } from "lucide-react";
 
 export default function ExperienceSection() {
+  const experience = useLiveExperience();
+
   return (
     <section id="experience" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,7 +25,7 @@ export default function ExperienceSection() {
             Work <span className="text-gradient-emerald">Experience</span>
           </h2>
           <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto sm:mx-0">
-            2.5+ years of verified software development across AI enterprise platforms, high-traffic client websites, and full-stack SaaS engineering.
+            {experience.lower} of verified software development across AI enterprise platforms, high-traffic client websites, and full-stack SaaS engineering.
           </p>
         </div>
 

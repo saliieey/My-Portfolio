@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { TERMINAL_COMMANDS, PERSONAL_INFO } from "@/data/portfolioData";
+import { useLiveExperience } from "@/lib/useLiveExperience";
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft, Sparkles } from "lucide-react";
 
 interface DevTerminalProps {
@@ -16,11 +17,12 @@ interface CommandHistoryItem {
 }
 
 export default function DevTerminal({ isOpen, onClose }: DevTerminalProps) {
+  const experience = useLiveExperience();
   const [inputVal, setInputVal] = useState("");
   const [history, setHistory] = useState<CommandHistoryItem[]>([
     {
       command: "whoami",
-      output: TERMINAL_COMMANDS.whoami,
+      output: TERMINAL_COMMANDS.whoami.replace(/Experience:\s*[\d.]+\+?\s*Years/i, `Experience: ${experience.label}`),
       timestamp: "10:42:01",
     },
   ]);
@@ -59,9 +61,13 @@ export default function DevTerminal({ isOpen, onClose }: DevTerminalProps) {
       hour12: false,
     }).format(new Date());
 
-    const response =
+    const rawResponse =
       TERMINAL_COMMANDS[trimmed] ||
       `Command not found: "${trimmed}". Type 'help' for available commands.`;
+    const response =
+      trimmed === "whoami"
+        ? rawResponse.replace(/Experience:\s*[\d.]+\+?\s*Years/i, `Experience: ${experience.label}`)
+        : rawResponse;
 
     setHistory((prev) => [
       ...prev,

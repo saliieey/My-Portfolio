@@ -67,13 +67,13 @@ export const PERSONAL_INFO = {
   canonicalUrl: "https://mohamedsalih.dev",
   livePortfolioUrl: "https://mohamedsalih-portfolio.vercel.app/",
   stats: [
-    { label: "Professional Experience", value: "2.5+ Years", detail: "Software Engineering & Full-Stack Development" },
+    { label: "Professional Experience", value: "3+ Years", detail: "Software Engineering & Full-Stack Development" },
     { label: "Shipped Applications", value: "9+ Products", detail: "Full-Stack SaaS, Client Platforms & Web Apps" },
     { label: "Primary Architecture", value: "React & Node", detail: "Next.js, Express, MongoDB & PostgreSQL" },
     { label: "Client Satisfaction", value: "100%", detail: "Production Quality & Responsive Performance" }
   ],
   bio: [
-    "I have 2.5+ years of practical software development experience, specializing in full-stack web applications built with React, Next.js, Node.js, Express, MongoDB, and PostgreSQL.",
+    "I have 3+ years of practical software development experience, specializing in full-stack web applications built with React, Next.js, Node.js, Express, MongoDB, and PostgreSQL.",
     "My work spans delivering digital solutions as an independent freelance developer, engineering production client platforms at Maelstrom Global, and architecting AI application interfaces at NicorAI, alongside developing complex MERN SaaS products such as automated investment engines, music streaming platforms, and multi-step agency booking systems.",
     "I focus on solving real product challenges—from multi-level referral commission engines and scheduled background cron payouts to Jamendo API audio streaming integration and sub-second Next.js page speeds."
   ],
@@ -508,7 +508,7 @@ export const ALL_PROJECTS: Project[] = [
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
   help: "Available commands:\n  whoami      - Developer profile & background\n  skills      - Categorized technical stack breakdown\n  projects    - List of 9 production & client projects\n  experience  - Career timeline & employers\n  contact     - Direct channels & verified email\n  stack       - Primary engineering stack\n  clear       - Reset terminal screen",
-  whoami: "MOHAMED SALIH CK\nRole: Full-Stack Software Developer\nExperience: 2.5+ Years\nLocation: Malappuram, Kerala, India\nSpecialization: React, Next.js, Node.js, Express, MongoDB, PostgreSQL\nStatus: Available for Full-Time & Contract Engineering Roles",
+  whoami: "MOHAMED SALIH CK\nRole: Full-Stack Software Developer\nExperience: 3+ Years\nLocation: Malappuram, Kerala, India\nSpecialization: React, Next.js, Node.js, Express, MongoDB, PostgreSQL\nStatus: Available for Full-Time & Contract Engineering Roles",
   skills: "FRONTEND:  React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), Tailwind CSS, GSAP, Motion\nBACKEND:   Node.js, Express.js, RESTful APIs, JWT Auth, Bcrypt, Node-Cron, WordPress Headless CMS\nDATABASES: MongoDB (Mongoose, Atlas), PostgreSQL, Drizzle ORM\nTOOLS:     Git, GitHub, Vite, Webpack, Postman, Figma, Vercel, AWS",
   projects: "1. Maelstrom Frames (Photography Showcase, GSAP)\n2. MusicFlow (Spotify-Clone, React, PostgreSQL, Jamendo API)\n3. Pikuboo (Lightweight Web App, React, Vite)\n4. Enterprise MERN Investment SaaS (JWT, Node-Cron, 5-Level Referral)\n5. NicorAI Platform (Next.js, RAG AI Chat, AWS)\n6. Simpex Services (React 19, Multi-Step Drawer, SEO Schema)\n7. LUXE NOIR (Luxury Product Showcase, ScrollTrigger)\n8. Podnest YouTube Agent (Workflow Platform)\n9. Maelstrom Global Website (Next.js, GSAP, Headless CMS)",
   experience: "[Freelance / Independent] August 2026 - Present (Freelance)\n  Freelance Full-Stack Developer: Building modern web apps, client websites, React, Next.js, Node.js, Express, MongoDB, GSAP.\n\n[Maelstrom Global] December 2025 - July 2026 (Full-Time)\n  Web Developer: Next.js, Headless WordPress CMS, Performance.\n\n[NicorAI Intelligent System] August 2024 - November 2025 (Full-Time)\n  Software Developer: React, Next.js, Express, MongoDB, GSAP animations.\n\n[Luminar Technolab] July 2023 - January 2024 (Internship)\n  MERN Stack Intern: MongoDB, Express, React, Node.js, REST APIs.",

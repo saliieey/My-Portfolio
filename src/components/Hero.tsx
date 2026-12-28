@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, memo } from "react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
+import { useLiveExperience } from "@/lib/useLiveExperience";
 import { 
   ArrowDown, 
   FileText, 
@@ -116,12 +117,13 @@ const HeroTypewriter = memo(function HeroTypewriter() {
 export default function Hero({ onOpenResume, onOpenTerminal }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const experience = useLiveExperience();
 
   const handleCopySnippet = () => {
     const code = `export const engineer = {
   name: "${PERSONAL_INFO.name}",
   title: "${PERSONAL_INFO.title}",
-  experience: "2.5+ Years Production",
+  experience: "${experience.label} Production",
   location: "Kerala, India",
   coreStack: ["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB"],
   email: "${PERSONAL_INFO.email}",
@@ -501,7 +503,7 @@ export default function Hero({ onOpenResume, onOpenTerminal }: HeroProps) {
                 <div className="pl-4">
                   <span className="text-blue-400">experience</span>
                   <span className="text-gray-400">:</span>{" "}
-                  <span className="text-amber-300">&quot;2.5+ Years Shipped&quot;</span>
+                  <span className="text-amber-300">&quot;{experience.label} Shipped&quot;</span>
                   <span className="text-gray-400">,</span>
                 </div>
                 <div className="pl-4">
@@ -563,7 +565,7 @@ export default function Hero({ onOpenResume, onOpenTerminal }: HeroProps) {
             </div>
             <div className="min-w-0">
               <div className="text-xs sm:text-2xl font-black text-white tracking-tight leading-tight">
-                2.5+ Years
+                {experience.label}
               </div>
               <div className="text-[10px] sm:text-xs text-gray-400 font-medium leading-tight mt-0.5">
                 <span className="sm:hidden">Experience</span>

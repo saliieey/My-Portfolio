@@ -2,6 +2,7 @@
 
 import React from "react";
 import { PERSONAL_INFO, PHILOSOPHY_PILLARS } from "@/data/portfolioData";
+import { useLiveExperience } from "@/lib/useLiveExperience";
 import { 
   Code2, 
   Layers, 
@@ -26,6 +27,8 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 };
 
 export default function AboutSection({ onOpenTerminal }: AboutSectionProps) {
+  const experience = useLiveExperience();
+
   return (
     <section id="about" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,7 +82,9 @@ export default function AboutSection({ onOpenTerminal }: AboutSectionProps) {
                         : "text-gray-300 pl-0"
                     }
                   >
-                    {paragraph}
+                    {idx === 0
+                      ? paragraph.replace(/[\d.]+\+?\s+years/i, experience.lower)
+                      : paragraph}
                   </p>
                 ))}
               </div>

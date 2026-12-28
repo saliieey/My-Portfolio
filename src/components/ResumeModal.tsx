@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { PERSONAL_INFO, WORK_EXPERIENCE, SKILLS_DATA, ALL_PROJECTS } from "@/data/portfolioData";
+import { useLiveExperience } from "@/lib/useLiveExperience";
 import {
   X,
   Printer,
@@ -18,6 +19,7 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const experience = useLiveExperience();
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -147,7 +149,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               Professional Summary
             </h2>
             <p className="text-xs sm:text-sm text-gray-300 print:text-gray-800 leading-relaxed">
-              Full-Stack Software Developer with 2.5+ years of practical experience building scalable web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Proven track record delivering production AI product platforms, enterprise MERN financial engines with automated daily ROI payouts and 5-level referral systems, and responsive client showcases with sub-second performance.
+              Full-Stack Software Developer with {experience.lower} of practical experience building scalable web applications using React, Next.js, Node.js, Express, MongoDB, and PostgreSQL. Proven track record delivering production AI product platforms, enterprise MERN financial engines with automated daily ROI payouts and 5-level referral systems, and responsive client showcases with sub-second performance.
             </p>
           </div>
 
