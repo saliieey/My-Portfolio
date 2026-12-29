@@ -10,7 +10,9 @@ import {
   Check, 
   Send, 
   FileText, 
-  ExternalLink
+  ExternalLink,
+  AlertCircle,
+  Loader2
 } from "lucide-react";
 import { LinkedinIcon, GithubIcon } from "./SocialIcons";
 
@@ -25,9 +27,11 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
     email: "",
     subject: "",
     message: "",
+    botcheck: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const copyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -35,25 +39,35 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    // Simulate reliable form processing and prepare mailto fallback
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data: { error?: string } = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setSubmitError(
+          data.error || "Could not send your message right now. Please try again or email me directly."
+        );
+        return;
+      }
+
       setSubmitted(true);
-      
-      // Also open mailto as standard native fallback if user desires
-      const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-        formData.subject || "Portfolio Inquiry"
-      )}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
-      
-      // Store in window for mail client fallback
-      (window as unknown as { lastMailto: string }).lastMailto = mailtoUrl;
-    }, 600);
+    } catch {
+      setSubmitError(
+        "Network error while sending your message. Please check your connection or email me directly."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -232,7 +246,8 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
                   <button
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({ name: "", email: "", subject: "", message: "" });
+                      setSubmitError(null);
+                      setFormData({ name: "", email: "", subject: "", message: "", botcheck: "" });
                     }}
                     className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
                   >
@@ -250,6 +265,40 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                {/* Hidden honeypot field to block automated spam */}
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={formData.botcheck}
+                  onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-2.5 text-xs sm:text-sm text-rose-200"
+                  >
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p>{submitError}</p>
+                      <a
+                        href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+                          formData.subject || "Portfolio Inquiry"
+                        )}&body=${encodeURIComponent(
+                          `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+                        )}`}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#00f59b] hover:underline"
+                      >
+                        <span>Open in Mail App instead</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-gray-400">
@@ -318,7 +367,10 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
                   className="w-full py-3.5 px-6 rounded-xl bg-[#00f59b] hover:bg-[#00d687] text-[#07080b] font-bold text-sm shadow-lg shadow-[#00f59b]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   {isSubmitting ? (
-                    <span>Processing Message...</span>
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
                   ) : (
                     <>
                       <span>Transmit Message</span>
