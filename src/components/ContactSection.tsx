@@ -14,7 +14,8 @@ import {
   AlertCircle,
   Loader2
 } from "lucide-react";
-import { LinkedinIcon, GithubIcon } from "./SocialIcons";
+import { LinkedinIcon, GithubIcon, WhatsappIcon } from "./SocialIcons";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 interface ContactSectionProps {
   onOpenResume: () => void;
@@ -142,23 +143,37 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
 
             {/* Direct Phone & Location Cards */}
             <div className="glass-panel p-6 rounded-3xl border border-white/[0.08] space-y-4">
-              <div className="flex items-center gap-3.5 pb-4 border-b border-white/[0.08]">
-                <div className="p-3 rounded-2xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-[#38bdf8]">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-gray-400">
-                    Direct Phone / WhatsApp
-                  </span>
-                  <div>
-                    <a
-                      href={`tel:${PERSONAL_INFO.phone}`}
-                      className="text-base font-bold text-white hover:text-[#00f59b] transition-colors"
-                    >
-                      {PERSONAL_INFO.phoneFormatted}
-                    </a>
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="p-3 rounded-2xl bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-[#38bdf8] shrink-0">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-gray-400 whitespace-nowrap">
+                      <span className="sm:hidden">Phone / WhatsApp</span>
+                      <span className="hidden sm:inline">Direct Phone / WhatsApp</span>
+                    </span>
+                    <div>
+                      <a
+                        href={`tel:${PERSONAL_INFO.phone}`}
+                        className="text-base font-bold text-white hover:text-[#00f59b] transition-colors whitespace-nowrap"
+                      >
+                        {PERSONAL_INFO.phoneFormatted}
+                      </a>
+                    </div>
                   </div>
                 </div>
+
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Chat with ${PERSONAL_INFO.name} on WhatsApp`}
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#25D366]/12 hover:bg-[#25D366]/22 border border-[#25D366]/35 hover:border-[#25D366]/60 text-[#25D366] text-xs font-bold transition-colors"
+                >
+                  <WhatsappIcon className="w-4 h-4" />
+                  <span>Chat</span>
+                </a>
               </div>
 
               <div className="flex items-center gap-3.5">

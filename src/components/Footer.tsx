@@ -3,7 +3,8 @@
 import React from "react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { ArrowUp, Mail } from "lucide-react";
-import { LinkedinIcon, GithubIcon } from "./SocialIcons";
+import { LinkedinIcon, GithubIcon, WhatsappIcon } from "./SocialIcons";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -97,6 +98,17 @@ export default function Footer() {
                 >
                   <LinkedinIcon className="w-3.5 h-3.5 text-gray-400" />
                   <span>LinkedIn Profile</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+                >
+                  <WhatsappIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                  <span>WhatsApp ({PERSONAL_INFO.phoneFormatted})</span>
                 </a>
               </li>
               <li>

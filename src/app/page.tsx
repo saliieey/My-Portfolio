@@ -10,6 +10,7 @@ import SkillsSection from "@/components/SkillsSection";
 import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 // Lazy-load dialog modals so they are excluded from the critical first-paint bundle
 const ResumeModal = dynamic(() => import("@/components/ResumeModal"), { ssr: false });
@@ -53,6 +54,9 @@ export default function Home() {
 
       {/* Global Footer */}
       <Footer />
+
+      {/* Floating WhatsApp Contact Action */}
+      <WhatsAppFloat isHidden={resumeOpen || terminalOpen} />
 
       {/* Modals & Dialogs */}
       <ResumeModal
