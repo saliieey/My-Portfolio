@@ -3,107 +3,136 @@
 import React from "react";
 import { WORK_EXPERIENCE } from "@/data/portfolioData";
 import { useLiveExperience } from "@/lib/useLiveExperience";
-import {
-  Briefcase,
-  Calendar,
-  MapPin,
-  CheckCircle2
-} from "lucide-react";
 
 export default function ExperienceSection() {
   const experience = useLiveExperience();
 
   return (
-    <section id="experience" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="space-y-3 mb-14 sm:mb-18 flex flex-col items-center sm:items-start text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00f59b]/10 border border-[#00f59b]/25 text-[11px] font-mono font-bold uppercase tracking-widest text-[#00f59b]">
-            <span>03 • Career Timeline & Production Impact</span>
+    <section
+      id="experience"
+      className="relative py-20 sm:py-28 lg:py-32 border-t border-white/[0.08] overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 sm:pb-12 border-b border-white/[0.08]">
+          <div className="space-y-3 text-left">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f59b]">
+              02 / Career Timeline
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white leading-tight">
+              Work Experience<span className="text-[#00f59b]">.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
+              {experience.lower} of shipped software engineering across AI platforms,
+              production client websites, and full-stack SaaS applications.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-            Work <span className="text-gradient-emerald">Experience</span>
-          </h2>
-          <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto sm:mx-0">
-            {experience.lower} of verified software development across AI enterprise platforms, high-traffic client websites, and full-stack SaaS engineering.
-          </p>
-        </div>
 
-        {/* Timeline Flow */}
-        <div className="relative space-y-8 sm:space-y-12 before:absolute before:inset-0 before:left-4 sm:before:left-8 before:w-px before:bg-gradient-to-b before:from-[#00f59b] before:via-white/[0.1] before:to-transparent">
-          {WORK_EXPERIENCE.map((exp) => (
-            <div key={exp.id} className="relative pl-10 sm:pl-16 group">
-              {/* Timeline Indicator Dot perfectly aligned on the line */}
-              <div className="absolute left-4 sm:left-8 top-2 w-3.5 h-3.5 -translate-x-1/2 rounded-full bg-[#00f59b] ring-4 ring-[#07080b] group-hover:scale-125 transition-transform" />
-
-              <div className="glass-panel glass-panel-hover p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/[0.08] space-y-4 sm:space-y-5">
-                {/* Header with Title, Company & Period */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider text-[#00f59b] bg-[#00f59b]/10 border border-[#00f59b]/25">
-                        {exp.type}
-                      </div>
-                      {exp.period.toLowerCase().includes("present") && (
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider text-[#00f59b] bg-[#00f59b]/15 border border-[#00f59b]/40 shadow-[0_0_12px_rgba(0,245,155,0.25)]">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f59b] opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00f59b]"></span>
-                          </span>
-                          <span>Present</span>
-                        </div>
-                      )}
-                    </div>
-                    <h3 className="text-[15px] sm:text-2xl font-black tracking-tight sm:tracking-normal text-white group-hover:text-[#00f59b] transition-colors leading-snug">
-                      {exp.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#38bdf8] mt-1">
-                      <Briefcase className="w-4 h-4 text-[#00f59b]" />
-                      <span>{exp.company}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:items-end text-xs font-mono text-gray-400 gap-1 shrink-0">
-                    <span className="flex items-center gap-1.5 text-gray-200 font-semibold">
-                      <Calendar className="w-3.5 h-3.5 text-[#00f59b]" />
-                      {exp.period}
-                    </span>
-                    <span className="flex items-center gap-1 text-gray-400">
-                      <MapPin className="w-3 h-3 text-gray-500" />
-                      {exp.location}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Summary */}
-                <p className="text-xs sm:text-sm text-gray-300 italic leading-relaxed">
-                  {exp.summary}
-                </p>
-
-                {/* Responsibilities list */}
-                <ul className="space-y-2.5 text-xs sm:text-sm text-gray-300">
-                  {exp.responsibilities.map((resp, rIdx) => (
-                    <li key={rIdx} className="flex items-start gap-2.5 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-[#00f59b] shrink-0 mt-0.5" />
-                      <span>{resp}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech Pills */}
-                <div className="pt-3 border-t border-white/[0.06] flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-gray-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+          {/* Quiet Summary Index */}
+          <div className="hidden md:flex items-center gap-8 shrink-0 pb-1">
+            <div>
+              <div className="font-display text-2xl font-bold text-white tracking-tight">
+                {experience.label}
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-500 mt-0.5">
+                Total Tenure
               </div>
             </div>
-          ))}
+            <div className="h-9 w-px bg-white/[0.08]" aria-hidden="true" />
+            <div>
+              <div className="font-display text-2xl font-bold text-white tracking-tight">
+                {WORK_EXPERIENCE.length} Roles
+              </div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-500 mt-0.5">
+                2023 – Present
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Hairline Career Ledger */}
+        <div className="divide-y divide-white/[0.08]">
+          {WORK_EXPERIENCE.map((exp, idx) => {
+            const isCurrent = exp.period.toLowerCase().includes("present");
+            const indexLabel = String(WORK_EXPERIENCE.length - idx).padStart(2, "0");
+
+            return (
+              <article
+                key={exp.id}
+                className="group relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 lg:gap-12 py-8 sm:py-10 lg:py-12 transition-colors hover:bg-white/[0.015] -mx-5 sm:-mx-6 lg:-mx-8 px-5 sm:px-6 lg:px-8"
+              >
+                {/* Left Column: Index, Dates, Type & Location */}
+                <div className="md:col-span-4 flex items-baseline gap-3">
+                  <span className="font-mono text-[11px] text-zinc-600 tabular-nums shrink-0">
+                    {indexLabel}
+                  </span>
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className="font-mono text-xs sm:text-[13px] text-zinc-200 font-medium tabular-nums">
+                        {exp.period}
+                      </span>
+                      {isCurrent && (
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#00f59b]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#00f59b]" />
+                          <span>Current</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-zinc-500">
+                      <span>{exp.type}</span>
+                      <span className="text-zinc-700" aria-hidden="true">·</span>
+                      <span>{exp.location}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Role, Company, Summary, Responsibilities & Stack */}
+                <div className="md:col-span-8 space-y-4">
+                  <div className="space-y-1">
+                    <h3 className="font-display text-[1.15rem] sm:text-[1.45rem] font-semibold tracking-[-0.02em] text-white group-hover:text-white transition-colors leading-snug">
+                      {exp.title}
+                    </h3>
+                    <p className="text-sm font-medium text-zinc-400">
+                      {exp.company}
+                    </p>
+                  </div>
+
+                  <p className="text-sm sm:text-[15px] text-zinc-300/90 leading-relaxed max-w-[68ch]">
+                    {exp.summary}
+                  </p>
+
+                  {/* Minimal Hairline Bullet List */}
+                  <ul className="space-y-2 pt-1 max-w-[68ch]">
+                    {exp.responsibilities.map((resp, rIdx) => (
+                      <li
+                        key={rIdx}
+                        className="flex items-start gap-3 text-[13px] sm:text-sm text-zinc-400 leading-relaxed"
+                      >
+                        <span
+                          className="mt-[0.65em] w-2.5 h-px bg-zinc-600 group-hover:bg-[#00f59b] transition-colors shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Restrained Tech Tags */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-0.5 rounded-md bg-white/[0.025] border border-white/[0.07] text-[11px] font-mono text-zinc-400"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

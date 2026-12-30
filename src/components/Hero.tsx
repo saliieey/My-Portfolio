@@ -118,28 +118,15 @@ export default function Hero({ onOpenResume, onOpenTerminal }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex flex-col justify-between bg-[#07080b] pt-24 sm:pt-28 lg:pt-32 overflow-hidden"
+      className="relative flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32 overflow-hidden"
     >
-      {/* Subtle architectural hairline columns + calm top vignette */}
+      {/* Calm top vignette over the site-wide hairline grid */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px)",
-          backgroundSize: "88px 88px",
-          maskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 25%, #000 20%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 25%, #000 20%, transparent 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-[420px] pointer-events-none"
+        className="absolute inset-x-0 top-0 h-[440px] pointer-events-none"
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 60% 55% at 50% 0%, rgba(255,255,255,0.055), transparent 72%)",
+            "radial-gradient(ellipse 65% 58% at 50% 0%, rgba(255,255,255,0.055), transparent 72%)",
         }}
       />
 

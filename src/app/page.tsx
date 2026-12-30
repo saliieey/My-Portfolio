@@ -23,6 +23,17 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#07080b] text-[#f8fafc] selection:bg-[#00f59b] selection:text-[#07080b]">
+      {/* Seamless Site-Wide Architectural Hairline Grid */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px)",
+          backgroundSize: "88px 88px",
+        }}
+      />
+
       {/* Premium Intro Preloader */}
       <Preloader />
 

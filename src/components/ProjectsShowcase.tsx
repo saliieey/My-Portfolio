@@ -8,7 +8,6 @@ import {
   ArrowRight, 
   Eye, 
   ChevronDown, 
-  CheckCircle2,
   Radio,
   Monitor,
   Lock,
@@ -68,51 +67,41 @@ export default function ProjectsShowcase() {
   const displayedSupporting = showAllSupporting ? supportingProjects : supportingProjects.slice(0, 3);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 border-t border-white/[0.08] overflow-hidden">
-      {/* Ambient Glows optimized for mobile GPUs */}
-      <div 
-        className="ambient-glow absolute top-1/3 left-0 w-72 sm:w-96 h-72 sm:h-96 bg-[#00f59b]/[0.03] rounded-full filter blur-[70px] sm:blur-[150px] pointer-events-none -z-10" 
-        aria-hidden="true"
-      />
-      <div 
-        className="ambient-glow absolute bottom-1/4 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-[#38bdf8]/[0.03] rounded-full filter blur-[70px] sm:blur-[150px] pointer-events-none -z-10" 
-        aria-hidden="true"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="space-y-3 flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#00f59b]/10 border border-[#00f59b]/25 text-[11px] font-mono font-bold uppercase tracking-widest text-[#00f59b]">
-              <span>01 • Selected Works & Engineering Artifacts</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-              Featured <span className="text-gradient-emerald">Projects</span>
+    <section id="projects" className="relative py-20 sm:py-28 lg:py-32 border-t border-white/[0.08] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-white/[0.08]">
+          <div className="space-y-3 text-left">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00f59b]">
+              01 / Selected Work
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white leading-tight">
+              Featured Projects<span className="text-[#00f59b]">.</span>
             </h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto md:mx-0">
+            <p className="text-sm sm:text-base text-zinc-400 max-w-2xl leading-relaxed">
               Curated selection of full-stack web applications, SaaS systems, and production client platforms. Every project represents verified shipped code.
             </p>
           </div>
 
-          {/* Filter Segmented Control: One-Line Responsive Across All Mobile & Desktop */}
-          <div className="w-full md:w-auto flex justify-center md:justify-end">
-            <div className="flex items-center justify-between w-full max-w-md sm:w-auto gap-1 p-1 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
+          {/* Filter Segmented Control: Refined Monochrome Active Pill */}
+          <div className="w-full md:w-auto flex justify-start md:justify-end">
+            <div className="flex items-center justify-between w-full max-w-md sm:w-auto gap-1 p-1 rounded-lg bg-[#0c0f15]/90 border border-white/[0.09]">
               <button
                 onClick={() => setActiveCategory("all")}
-                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === "all"
-                    ? "bg-[#00f59b] text-[#07080b] shadow-sm shadow-[#00f59b]/25 font-bold"
-                    : "text-gray-400 hover:text-white hover:bg-white/[0.03]"
+                    ? "bg-white text-[#07080b] font-semibold"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span>All ({ALL_PROJECTS.length})</span>
               </button>
               <button
                 onClick={() => setActiveCategory("featured")}
-                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === "featured"
-                    ? "bg-[#00f59b] text-[#07080b] shadow-sm shadow-[#00f59b]/25 font-bold"
-                    : "text-gray-400 hover:text-white hover:bg-white/[0.03]"
+                    ? "bg-white text-[#07080b] font-semibold"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span className="hidden sm:inline">Featured ({ALL_PROJECTS.filter((p) => p.isFeatured).length})</span>
@@ -120,10 +109,10 @@ export default function ProjectsShowcase() {
               </button>
               <button
                 onClick={() => setActiveCategory("saas")}
-                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === "saas"
-                    ? "bg-[#00f59b] text-[#07080b] shadow-sm shadow-[#00f59b]/25 font-bold"
-                    : "text-gray-400 hover:text-white hover:bg-white/[0.03]"
+                    ? "bg-white text-[#07080b] font-semibold"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span className="hidden sm:inline">Full-Stack SaaS</span>
@@ -131,10 +120,10 @@ export default function ProjectsShowcase() {
               </button>
               <button
                 onClick={() => setActiveCategory("client")}
-                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial flex items-center justify-center px-2.5 sm:px-3.5 py-1.5 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   activeCategory === "client"
-                    ? "bg-[#00f59b] text-[#07080b] shadow-sm shadow-[#00f59b]/25 font-bold"
-                    : "text-gray-400 hover:text-white hover:bg-white/[0.03]"
+                    ? "bg-white text-[#07080b] font-semibold"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.04]"
                 }`}
               >
                 <span className="hidden sm:inline">Client Platforms</span>
@@ -146,7 +135,7 @@ export default function ProjectsShowcase() {
 
         {/* Featured Editorial Projects (Large Format) */}
         {featuredProjects.length > 0 && (
-          <div className="space-y-6 sm:space-y-16">
+          <div className="space-y-6 sm:space-y-12">
             {featuredProjects.map((project, idx) => {
               const isEven = idx % 2 === 0;
               const isLiveActive = !!liveActiveMap[project.id];
@@ -155,7 +144,7 @@ export default function ProjectsShowcase() {
               return (
                 <div
                   key={project.id}
-                  className="glass-panel rounded-2xl sm:rounded-3xl border border-white/[0.08] hover:border-[#00f59b]/35 transition-all duration-300 overflow-hidden group shadow-xl"
+                  className="rounded-2xl bg-[#0c0f15]/90 border border-white/[0.09] hover:border-white/[0.2] transition-colors duration-300 overflow-hidden group"
                 >
                   <div className={`grid grid-cols-1 lg:grid-cols-12 items-stretch ${isEven ? "" : "lg:flex-row-reverse"}`}>
                     {/* Visual Media Studio Stage with Exact 16:9 Browser Frame & Live Mode */}
@@ -378,33 +367,36 @@ export default function ProjectsShowcase() {
                       }`}
                     >
                       <div className="space-y-1.5 sm:space-y-4">
-                        <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono text-[#00f59b] whitespace-nowrap">
-                          <span className="uppercase tracking-wider">{project.type}</span>
-                          <span className="hidden sm:inline">•</span>
-                          <span className="hidden sm:inline text-gray-400">Production Shipped</span>
+                        <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          <span className="uppercase tracking-[0.14em] text-[#00f59b]">{project.type}</span>
+                          <span className="hidden sm:inline text-zinc-700">/</span>
+                          <span className="hidden sm:inline">Production Shipped</span>
                         </div>
 
-                        <h3 className="text-xl sm:text-3xl font-black text-white group-hover:text-[#00f59b] transition-colors leading-tight">
+                        <h3 className="font-display text-xl sm:text-3xl font-bold tracking-[-0.025em] text-white leading-tight">
                           {project.title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm font-semibold text-[#38bdf8]">
+                        <p className="text-xs sm:text-sm font-medium text-zinc-400">
                           {project.subtitle}
                         </p>
 
-                        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-2 sm:line-clamp-none">
+                        <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2 sm:line-clamp-none">
                           {project.description}
                         </p>
 
                         {/* Verified Architecture Highlights (visible on sm+ desktop; full list in Case Study modal on mobile) */}
-                        <div className="hidden sm:block space-y-2 pt-2 border-t border-white/[0.08]">
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400">
-                            Key Architectural Highlights:
+                        <div className="hidden sm:block space-y-2.5 pt-3 border-t border-white/[0.08]">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500">
+                            Key Highlights
                           </span>
-                          <div className="space-y-1.5">
+                          <div className="space-y-2">
                             {project.keyFeatures.slice(0, 3).map((feat, fIdx) => (
-                              <div key={fIdx} className="flex items-start gap-2 text-xs text-gray-300">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#00f59b] shrink-0 mt-0.5" />
+                              <div key={fIdx} className="flex items-start gap-2.5 text-[13px] text-zinc-300">
+                                <span
+                                  className="mt-[0.62em] w-2.5 h-px bg-zinc-600 group-hover:bg-[#00f59b] transition-colors shrink-0"
+                                  aria-hidden="true"
+                                />
                                 <span>{feat}</span>
                               </div>
                             ))}
@@ -416,13 +408,13 @@ export default function ProjectsShowcase() {
                           {project.technologies.map((tech, tIdx) => (
                             <span
                               key={tech}
-                              className={`${tIdx >= 3 ? "hidden sm:inline-flex" : "inline-flex"} px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] sm:text-[11px] font-mono text-gray-300`}
+                              className={`${tIdx >= 3 ? "hidden sm:inline-flex" : "inline-flex"} px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-md bg-white/[0.025] border border-white/[0.07] text-[10px] sm:text-[11px] font-mono text-zinc-400`}
                             >
                               {tech}
                             </span>
                           ))}
                           {project.technologies.length > 3 && (
-                            <span className="inline-flex sm:hidden px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-gray-400">
+                            <span className="inline-flex sm:hidden px-2 py-0.5 rounded-md bg-white/[0.025] border border-white/[0.07] text-[10px] font-mono text-zinc-500">
                               +{project.technologies.length - 3}
                             </span>
                           )}
@@ -434,10 +426,10 @@ export default function ProjectsShowcase() {
                         <button
                           type="button"
                           onClick={() => setSelectedCaseStudy(project)}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#00f59b] hover:text-[#00d687] transition-colors cursor-pointer group/link"
+                          className="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#00f59b] transition-colors cursor-pointer group/link"
                         >
-                          <span>Read Full Case Study</span>
-                          <ArrowRight className="w-3.5 h-3.5 transform group-hover/link:translate-x-1 transition-transform" />
+                          <span>Read Case Study</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#00f59b] transform group-hover/link:translate-x-1 transition-transform" />
                         </button>
 
                         <div className="flex items-center gap-3">
@@ -503,19 +495,19 @@ export default function ProjectsShowcase() {
               {displayedSupporting.map((project) => (
                 <div
                   key={project.id}
-                  className="glass-panel glass-panel-hover rounded-2xl border border-white/[0.08] flex flex-col justify-between overflow-hidden group cursor-pointer"
+                  className="rounded-2xl bg-[#0c0f15]/90 border border-white/[0.09] hover:border-white/[0.2] transition-colors duration-300 flex flex-col justify-between overflow-hidden group cursor-pointer"
                   onClick={() => setSelectedCaseStudy(project)}
                 >
                   <div>
                     {/* Mini Browser Thumbnail with Real Project Screenshot */}
                     <div className="bg-[#07090e] border-b border-white/[0.08]">
-                      <div className="px-3 py-1.5 bg-[#0d0f17] border-b border-white/[0.06] flex items-center justify-between gap-2">
+                      <div className="px-3 py-1.5 bg-[#0d1018] border-b border-white/[0.06] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
                           <span className="w-2 h-2 rounded-full bg-[#ff5f57]/80"></span>
                           <span className="w-2 h-2 rounded-full bg-[#febc2e]/80"></span>
                           <span className="w-2 h-2 rounded-full bg-[#28c840]/80"></span>
                         </div>
-                        <span className="text-[10px] font-mono text-gray-400 truncate">
+                        <span className="text-[10px] font-mono text-zinc-400 truncate">
                           {getSafeHostname(project.live)}
                         </span>
                       </div>
@@ -529,7 +521,7 @@ export default function ProjectsShowcase() {
                           className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-end p-2.5 pointer-events-none"
                           aria-hidden="true"
                         >
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#00f59b] text-[#07080b] text-[10px] font-bold shadow-md">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white text-[#07080b] text-[10px] font-semibold shadow-md">
                             <Eye className="w-3 h-3" />
                             <span>Inspect</span>
                           </span>
@@ -540,15 +532,15 @@ export default function ProjectsShowcase() {
                     {/* Card Content */}
                     <div className="p-5 space-y-3">
                       <div>
-                        <h4 className="text-base font-bold text-white group-hover:text-[#00f59b] transition-colors">
+                        <h4 className="font-display text-base font-semibold tracking-[-0.015em] text-white">
                           {project.title}
                         </h4>
-                        <p className="text-xs font-semibold text-[#38bdf8] mt-0.5">
+                        <p className="text-xs font-medium text-zinc-400 mt-0.5">
                           {project.subtitle}
                         </p>
                       </div>
 
-                      <p className="text-xs text-gray-300 leading-relaxed line-clamp-3">
+                      <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
                         {project.description}
                       </p>
 
@@ -556,7 +548,7 @@ export default function ProjectsShowcase() {
                         {project.technologies.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-[10px] font-mono text-gray-400"
+                            className="px-2 py-0.5 rounded bg-white/[0.025] border border-white/[0.07] text-[10px] font-mono text-zinc-400"
                           >
                             {tech}
                           </span>
@@ -566,10 +558,10 @@ export default function ProjectsShowcase() {
                   </div>
 
                   {/* Card Bottom Links */}
-                  <div className="p-5 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
-                    <span className="text-[#00f59b] font-semibold text-[11px] group-hover:underline flex items-center gap-1">
+                  <div className="p-5 pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                    <span className="text-white group-hover:text-[#00f59b] transition-colors font-medium text-[11px] flex items-center gap-1">
                       <span>View Details</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <ArrowRight className="w-3 h-3 text-[#00f59b]" />
                     </span>
 
                     <div className="flex items-center gap-2">
