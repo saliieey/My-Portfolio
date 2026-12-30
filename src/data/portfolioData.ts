@@ -332,8 +332,8 @@ export const ALL_PROJECTS: Project[] = [
   },
   {
     id: "investment-saas",
-    title: "Enterprise MERN Investment, ROI & Referral SaaS",
-    subtitle: "Full-Stack Financial SaaS Platform",
+    title: "Investment SaaS",
+    subtitle: "Enterprise MERN ROI & Referral Platform",
     type: "Full-Stack SaaS",
     category: "saas",
     badge: "Featured SaaS",
@@ -510,7 +510,7 @@ export const TERMINAL_COMMANDS: Record<string, string> = {
   help: "Available commands:\n  whoami      - Developer profile & background\n  skills      - Categorized technical stack breakdown\n  projects    - List of 9 production & client projects\n  experience  - Career timeline & employers\n  contact     - Direct channels & verified email\n  stack       - Primary engineering stack\n  clear       - Reset terminal screen",
   whoami: "MOHAMED SALIH CK\nRole: Full-Stack Software Developer\nExperience: 3+ Years\nLocation: Malappuram, Kerala, India\nSpecialization: React, Next.js, Node.js, Express, MongoDB, PostgreSQL\nStatus: Available for Full-Time & Contract Engineering Roles",
   skills: "FRONTEND:  React.js, Next.js (App Router), TypeScript, JavaScript (ES6+), Tailwind CSS, GSAP, Motion\nBACKEND:   Node.js, Express.js, RESTful APIs, JWT Auth, Bcrypt, Node-Cron, WordPress Headless CMS\nDATABASES: MongoDB (Mongoose, Atlas), PostgreSQL, Drizzle ORM\nTOOLS:     Git, GitHub, Vite, Webpack, Postman, Figma, Vercel, AWS",
-  projects: "1. Maelstrom Frames (Photography Showcase, GSAP)\n2. MusicFlow (Spotify-Clone, React, PostgreSQL, Jamendo API)\n3. Pikuboo (Lightweight Web App, React, Vite)\n4. Enterprise MERN Investment SaaS (JWT, Node-Cron, 5-Level Referral)\n5. NicorAI Platform (Next.js, RAG AI Chat, AWS)\n6. Simpex Services (React 19, Multi-Step Drawer, SEO Schema)\n7. LUXE NOIR (Luxury Product Showcase, ScrollTrigger)\n8. Podnest YouTube Agent (Workflow Platform)\n9. Maelstrom Global Website (Next.js, GSAP, Headless CMS)",
+  projects: "1. Maelstrom Frames (Photography Showcase, GSAP)\n2. MusicFlow (Spotify-Clone, React, PostgreSQL, Jamendo API)\n3. Pikuboo (Lightweight Web App, React, Vite)\n4. Investment SaaS (MERN, JWT, Node-Cron, 5-Level Referral)\n5. NicorAI Platform (Next.js, RAG AI Chat, AWS)\n6. Simpex Services (React 19, Multi-Step Drawer, SEO Schema)\n7. LUXE NOIR (Luxury Product Showcase, ScrollTrigger)\n8. Podnest YouTube Agent (Workflow Platform)\n9. Maelstrom Global Website (Next.js, GSAP, Headless CMS)",
   experience: "[Freelance / Independent] August 2026 - Present (Freelance)\n  Freelance Full-Stack Developer: Building modern web apps, client websites, React, Next.js, Node.js, Express, MongoDB, GSAP.\n\n[Maelstrom Global] December 2025 - July 2026 (Full-Time)\n  Web Developer: Next.js, Headless WordPress CMS, Performance.\n\n[NicorAI Intelligent System] August 2024 - November 2025 (Full-Time)\n  Software Developer: React, Next.js, Express, MongoDB, GSAP animations.\n\n[Luminar Technolab] July 2023 - January 2024 (Internship)\n  MERN Stack Intern: MongoDB, Express, React, Node.js, REST APIs.",
   contact: "Email:    salihck7777@gmail.com\nPhone:    +91 6238520429\nGitHub:   https://github.com/saliieey\nLinkedIn: https://linkedin.com/in/mohamed-salih-ck\nLocation: Malappuram, Kerala, India",
   stack: "PRIMARY TECH STACK:\n- React 19 & Next.js 16+ App Router\n- TypeScript (Strict Type Safety)\n- Node.js & Express.js REST API\n- MongoDB Atlas & PostgreSQL (Drizzle ORM)\n- Tailwind CSS & Custom Design Tokens\n- GSAP & Framer Motion Animation"

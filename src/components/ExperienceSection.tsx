@@ -36,7 +36,7 @@ export default function ExperienceSection() {
               {/* Timeline Indicator Dot perfectly aligned on the line */}
               <div className="absolute left-4 sm:left-8 top-2 w-3.5 h-3.5 -translate-x-1/2 rounded-full bg-[#00f59b] ring-4 ring-[#07080b] group-hover:scale-125 transition-transform" />
 
-              <div className="glass-panel glass-panel-hover p-6 sm:p-8 rounded-3xl border border-white/[0.08] space-y-5">
+              <div className="glass-panel glass-panel-hover p-4 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/[0.08] space-y-4 sm:space-y-5">
                 {/* Header with Title, Company & Period */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-white/[0.08]">
                   <div>
@@ -54,7 +54,7 @@ export default function ExperienceSection() {
                         </div>
                       )}
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-white group-hover:text-[#00f59b] transition-colors">
+                    <h3 className="text-[15px] sm:text-2xl font-black tracking-tight sm:tracking-normal text-white group-hover:text-[#00f59b] transition-colors leading-snug">
                       {exp.title}
                     </h3>
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#38bdf8] mt-1">

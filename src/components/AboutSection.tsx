@@ -101,17 +101,18 @@ export default function AboutSection({ onOpenTerminal }: AboutSectionProps) {
               </div>
 
               {/* Dev Terminal Interactive Action */}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-0 text-center sm:text-left">
                 <span className="text-xs font-mono text-gray-400">
                   Prefer a CLI interface?
                 </span>
                 <button
+                  type="button"
                   onClick={onOpenTerminal}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#00f59b]/40 text-xs font-mono text-white transition-all cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-[#00f59b]/40 text-xs font-mono text-white whitespace-nowrap transition-all cursor-pointer"
                 >
-                  <Terminal className="w-3.5 h-3.5 text-[#00f59b]" />
+                  <Terminal className="w-3.5 h-3.5 text-[#00f59b] shrink-0" />
                   <span>Open Dev Terminal</span>
-                  <Sparkles className="w-3 h-3 text-[#00f59b]" />
+                  <Sparkles className="w-3 h-3 text-[#00f59b] shrink-0" />
                 </button>
               </div>
             </div>
@@ -119,7 +120,7 @@ export default function AboutSection({ onOpenTerminal }: AboutSectionProps) {
 
           {/* Right Column: 4 Development Pillars */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-gray-400 px-1">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-gray-400 px-1 text-center sm:text-left">
               Development Philosophy & Standards
             </h3>
 

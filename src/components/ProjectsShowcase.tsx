@@ -477,7 +477,7 @@ export default function ProjectsShowcase() {
         {/* Supporting Projects Grid */}
         {supportingProjects.length > 0 && (
           <div className="mt-16 sm:mt-24 space-y-8">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-center sm:justify-between text-center sm:text-left border-b border-white/[0.08] pb-4">
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white">
                   {featuredProjects.length === 0 ? "Production Works & Showcases" : "Additional Production Works & Showcases"}
