@@ -11,6 +11,7 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import Preloader from "@/components/Preloader";
 
 // Lazy-load dialog modals so they are excluded from the critical first-paint bundle
 const ResumeModal = dynamic(() => import("@/components/ResumeModal"), { ssr: false });
@@ -22,6 +23,9 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#07080b] text-[#f8fafc] selection:bg-[#00f59b] selection:text-[#07080b]">
+      {/* Premium Intro Preloader */}
+      <Preloader />
+
       {/* Navigation Header */}
       <Navbar
         onOpenResume={() => setResumeOpen(true)}
