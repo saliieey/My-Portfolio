@@ -20,8 +20,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const ogImageUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/og-image.png`
-  : "https://mohamedsalihportfolio.vercel.app/og-image.png";
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/og-image.png?v=2`
+  : "https://mohamedsalihportfolio.vercel.app/og-image.png?v=2";
 
 export const metadata: Metadata = {
   title: `${PERSONAL_INFO.name} — Full-Stack Software Developer Portfolio`,
